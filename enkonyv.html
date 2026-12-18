@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Énkönyv</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;color:#2d2a3a;font:18px/1.65 "Nunito",system-ui,sans-serif;background:linear-gradient(160deg,#ffe3ec,#fff3bf 30%,#d3f9d8 60%,#d0ebff 80%,#e5dbff);min-height:100vh}
+main{max-width:820px;margin:auto;padding:20px 16px}
+header{text-align:center;color:#fff;border-radius:28px;padding:40px 16px;background:linear-gradient(120deg,#c2255c,#6741d9,#1864ab);box-shadow:0 12px 30px #6741d955}
+h1{font:700 clamp(2.8rem,12vw,5rem)/1.1 "Pacifico",cursive;margin:0}header p{margin:8px 0 0;font-size:1.2rem}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:24px 0}
+nav a{background:var(--c);color:#fff;padding:14px 8px;border-radius:18px;text-decoration:none;text-align:center;font-weight:700;box-shadow:0 4px 10px #0002;transition:transform .2s}
+nav a span{display:block;font-size:2rem}nav a:hover,nav a:focus-visible{transform:translateY(-4px) rotate(-2deg)}
+section{background:#fff;border-radius:22px;margin:26px 0;padding:0 24px 8px;overflow:hidden;border:3px solid var(--c);box-shadow:0 8px 22px #0001;scroll-margin-top:12px}
+h2{margin:0 -24px 16px;padding:14px 24px;background:var(--c);color:#fff;font:400 1.6rem "Pacifico",cursive}h2 span{margin-right:12px}
+ol{list-style:none;counter-reset:k;padding:0}
+li{counter-increment:k;position:relative;margin:12px 0;padding:10px 14px 10px 56px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,#fff)}
+li::before{content:counter(k);position:absolute;left:12px;top:11px;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:var(--c);color:#fff;font-weight:700}
+section a{color:var(--c);font-weight:700}.up,footer{font-size:14px;text-align:right}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a{transition:none}}
+
+textarea,input[type=text],input[type=date]{box-sizing:border-box;width:100%;margin-top:8px;padding:10px;border:2px dashed var(--c,#6741d9);border-radius:12px;font:inherit;background:#fff}
+textarea{min-height:80px;resize:vertical}
+button,.btn{font:700 16px inherit;cursor:pointer;border:0;border-radius:999px;padding:10px 18px;margin:4px;background:var(--c,#6741d9);color:#fff}
+.box{border-radius:16px;padding:14px;margin:16px 0;background:color-mix(in srgb,var(--c,#6741d9) 9%,#fff)}
+.box h3{margin:0 0 8px;color:var(--c,#6741d9)}
+.chips button{background:#fff;color:var(--c);border:2px solid var(--c)}.chips button[aria-pressed=true]{background:var(--c);color:#fff}
+.card{margin:10px auto;max-width:340px;padding:24px;border-radius:18px;text-align:center;color:#fff;background:linear-gradient(135deg,#087f5b,#1864ab)}
+.card b{display:block;font-size:1.5rem}
+.photos{display:flex;flex-wrap:wrap;gap:12px}.photos img{width:200px;border:8px solid #fff;border-bottom-width:28px;box-shadow:0 4px 12px #0003;transform:rotate(-2deg)}
+#bar{position:sticky;top:0;z-index:5;background:#fff;border-radius:0 0 16px 16px;padding:8px 14px;box-shadow:0 4px 12px #0002;font-size:14px}
+progress{width:100%;accent-color:#c2255c}section{scroll-margin-top:80px}
+@media print{#bar,nav,button,.up,.noprint,input[type=file]{display:none!important}section{break-inside:auto}body{background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.ic{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.25em}
+nav a span .ic{width:40px;height:40px}
+.row{display:flex;align-items:center;gap:10px}.row label{flex:0 0 130px}.row input{flex:1;accent-color:var(--c)}
+#wheel{display:block;width:100%;max-width:420px;margin:auto;font-size:11px}
+.line{border-left:5px solid var(--c);margin-left:8px;padding-left:18px}.line>div{position:relative;margin:12px 0}
+.line>div::before{content:"";position:absolute;left:-28px;top:20px;width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--c);box-sizing:border-box}
+dialog{width:min(640px,92vw);box-sizing:border-box;border:0;border-radius:20px;padding:20px;box-shadow:0 20px 60px #0006}dialog::backdrop{background:#0008}
+.photos figure{margin:0;width:220px;background:#fff;padding:8px;box-shadow:0 4px 12px #0003;break-inside:avoid;text-align:center}
+.photos figure img{width:100%;border:0;box-shadow:none;transform:none}
+@media print{dialog,.noprint{display:none!important}.photos figure input{border:0;text-align:center}.photos figure input::placeholder{color:transparent}}
+</style></head><body><main>
+<header id="top"><h1>Énkönyv</h1><p>Egyéni projekt – „Időkapszula”</p></header>
+<nav><a href="#forrasaim" style="--c:#c2255c"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Forrásaim</a><a href="#fontos" style="--c:#d9480f"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14.5 3 8.5A4.5 4.5 0 0112 6a4.5 4.5 0 019 2.500C21 14.500 12 20 12 20z"/></svg></span>Ami fontos</a><a href="#kepeim" style="--c:#a86200"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></span>Képeim</a><a href="#eletrajzom" style="--c:#2b8a3e"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 13C6 13 4 9 4 5c5 0 8 2 8 8zM12 11c0-5 3-7 8-7 0 5-3 7-8 7z"/></svg></span>Életrajzom</a><a href="#nevjegyem" style="--c:#087f5b"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c1-3 5-3 6 0M14 10h4M14 14h4"/></svg></span>Névjegyem</a><a href="#elvarasok" style="--c:#0b7285"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8"/></svg></span>Elvárások</a><a href="#onismeret" style="--c:#1864ab"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg></span>Önismeret</a><a href="#megmit" style="--c:#364fc7"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></span>Még mit?</a><a href="#boldogsagom" style="--c:#6741d9"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>Boldogságom</a><a href="#enesmasok" style="--c:#9c36b5"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M2 20c0-8 12-8 12 0M15 14c4-1 7 1 7 5"/></svg></span>Én és mások</a></nav><section id="forrasaim" style="--c:#c2255c"><h2><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Forrásaim</h2><p>Amiben jó vagyok</p><ol><li>Sorolj fel minél több olyan dolgot, amelyet szívesen, és olyanokat, amelyet jól csinálsz, amiben sikeres voltál!</li><li>Milyen helyzeteket tudsz jól megoldani? Írjál minél több konkrét példát!</li><li>Melyik az a terület, ahol sok ismereted van? És mi az, amit tudni akarsz?</li><li>Milyen tulajdonságodra, adottságodra, cselekedetedre vagy a legbüszkébb?</li><li>Valami, amit nem jól csináltál és tanultál belőle.</li></ol><p class="up"><a href="#top">↑ Vissza a tartalomhoz</a></p></section><section id="fontos" style="--c:#d9480f"><h2><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14.5 3 8.5A4.5 4.5 0 0112 6a4.5 4.5 0 019 2.500C21 14.500 12 20 12 20z"/></svg></span>Ami fontos</h2><p>Ami fontos nekem</p><ol><li>Készíts listát az Énkönyvbe azokról az élőlényekről (emberekről, állatokról, növényekről), és dolgokról (tárgyakról, eseményekről, értékekről), amelyek különösen fontosak számodra, és amelyeket szívesen bemutatnál a többieknek is!</li><li>Írj azokról az értékekről, amelyeket követsz és magadénak érzel!</li><li>Írj le három kívánságodat!</li></ol><p class="up"><a href="#top">↑ Vissza a tartalomhoz</a></p></section><section id="kepeim" style="--c:#a86200"><h2><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></span>Képeim</h2><ol><li>Ragassz be egy fényképet magadról az Énkönyvbe! Készíts hozzá képaláírást!</li><li>Ragassz be egy olyan fényképet is, amelyen másokkal vagy együtt! Írd alá, kik ők, és miért fontosak a számodra!</li><li>Rajzolj önarcképet, amelyen akár neked fontos vagy rád jellemző tárgyak, szimbólumok is helyet kaphatnak!</li><li>Rajzold körül az egyik tenyeredet, színezd ki, rajzold bele a legjellemzőbb vonalakat, és ragaszd be az Emlékkönyvbe! Írd be az „ujjaidba” egyenként, hogy melyik az az 5 legfontosabb tulajdonságod, amire büszke vagy!</li><li>A másik kezedről készíts ujjlenyomatokat!</li></ol><p class="up"><a href="#top">↑ Vissza a tartalomhoz</a></p></section><section id="eletrajzom" style="--c:#2b8a3e"><h2><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 13C6 13 4 9 4 5c5 0 8 2 8 8zM12 11c0-5 3-7 8-7 0 5-3 7-8 7z"/></svg></span>Életrajzom</h2><ol><li>Készíts rövid önéletrajzot!</li><li>Melyek voltak életed fő eseményei?</li><li>Melyek azok a fontos dolgok, amelyek leginkább jellemzőek rád, amelyek leginkább meghatározzák, hogy ki vagy (személyiség, temperamentum)?</li><li>Miben különbözöl másoktól?</li><li>Melyik életkorodban érezted magadat a legjobban? Miért? Mely tulajdonságaid változtak meg? Melyiknek örülsz, és melyiknek kevésbé?</li></ol><p class="up"><a href="#top">↑ Vissza a tartalomhoz</a></p></section><section id="nevjegyem" style="--c:#087f5b"><h2><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c1-3 5-3 6 0M14 10h4M14 14h4"/></svg></span>Névjegyem</h2><p>Rajzolj magadnak névjegyet! A neveden kívül írd rá: a becenevedet (ahogy szeretnéd, hogy szólítsanak), jellemző elfoglaltságodat (például tanuló, életművész, horgász), találj ki magadnak „indiánnevet” (például Fürge Szarvas, Eszes Bagoly)! Készíts hozzá olyan logót, rajzot, amelyet megfelelőnek gondolsz a magad megjelenítésére!</p><p class="up"><a href="#top">↑ Vissza a tartalomhoz</a></p></section><section id="elvarasok" style="--c:#0b7285"><h2><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8"/></svg></span>Elvárások</h2><ol><li>Milyen elvárásai vannak veled szemben a közösségeidnek: családtagjaidnak, barátaidnak, tanáraidnak, iskoládnak stb.?</li><li>Melyeket sikerül betartani és melyeket nem? Melyeket a legnehezebb, és miért?</li><li>Mit vársz el te a szüleidtől, testvére(i)dtől, barátaidtól, tanáraidtól, a felnőttektől?</li></ol><p class="up"><a href="#top">↑ Vissza a tartalomhoz</a></p></section><section id="onismeret" style="--c:#1864ab"><h2><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></svg></span>Önismeret</h2><p>Nézd meg Lázár Ervin A csodapatika című írásának illusztrált, audio változatát a YouTube-csatornán (vagy olvasd el a Bab Berci kalandjai című könyvből). Gondolkodj el és válaszolj a következő kérdésekre:</p><ol><li>Mit árult a patika? Mi volt a feltétele a vásárlásnak? Több vevője lett volna vajon Rimapénteki Rimai Péntekhnek, ha más feltételekkel árul? Miért?</li><li>Mit gondolsz, hogyan lehet reális önismeretre és önbizalomra szert tenni? Mi segíthet téged ebben? Hogyan tudnátok ebben egymásnak segíteni?</li></ol><p><a href="https://youtu.be/fQ0zEH052sI" target="_blank" rel="noopener">▶ A csodapatika – videó megnyitása</a></p><p class="up"><a href="#top">↑ Vissza a tartalomhoz</a></p></section><section id="megmit" style="--c:#364fc7"><h2><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg></span>Még mit?</h2><p>Ehhez a ponthoz bármit írhatsz, amiről szeretnél még írni!</p><p class="up"><a href="#top">↑ Vissza a tartalomhoz</a></p></section><section id="boldogsagom" style="--c:#6741d9"><h2><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>Boldogságom</h2><p>„Minthogy olyan emberek között élek, akik hozzám hasonlóan mind boldogok akarnak lenni, boldogságomnak azt az útját-módját kell keresnem, amely az övék is lesz, vagy legalábbis nem árt egyikünknek sem…” (Nagy Francia Enciklopédia)</p><ol><li>Értelmezd a saját szavaiddal az idézetet!</li><li>Írd le, mi tenne téged boldoggá! Hogyan érnéd ezt el? Ártanál-e ezzel valaki másnak?</li><li>Folytasd: Amit szeretek…</li><li>Amit utálok…</li><li>Ha sok pénzem lenne, mire költeném?</li></ol><p class="up"><a href="#top">↑ Vissza a tartalomhoz</a></p></section><section id="enesmasok" style="--c:#9c36b5"><h2><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M2 20c0-8 12-8 12 0M15 14c4-1 7 1 7 5"/></svg></span>Én és mások</h2><p>Milyennek tartod magad és mennyit árulsz el ebből másoknak? Mennyire befolyásolja az életedet az, hogy milyennek látnak mások?</p><p>Tehát/vagyis: hozz példákat arra, amikor a) te is azt gondolod magadról, amit a környezeted, b) te mást gondolsz magadról, mint amit a szüleid, a tanáraid, a barátaid!</p><p>Mit gondolsz, mi befolyásolja jobban az ember saját magáról kialakított véleményét: az, ahogy mások látják, vagy az, ahogy saját maga?</p><p>Írd le, mit tartasz értékesnek a barátságban, iskolában, szüleiddel való kapcsolatodban, a világban!</p><p>„Ilyen az ember. Egyedüli példány.” (Kosztolányi Dezső)</p><p class="up"><a href="#top">↑ Vissza a tartalomhoz</a></p></section>
+<footer>Eredeti: <a href="https://view.genially.com/5fda5b7bebe82c0d17f185b5">Genially-bemutató</a> (készítette: konczmmagda)</footer>
+</main>
+<script>
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+let D={};try{D=JSON.parse(localStorage.getItem('enkonyv'))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('enkonyv',JSON.stringify(D))}catch(e){}};
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const add=(id,h)=>{const s=$('#'+id),n=el('<div class="box">'+h+'</div>');s.insertBefore(n,$('.up',s));return n};
+
+// válaszmezők
+$$('section').forEach(s=>{const li=$$('li',s);
+ (li.length?li:[s]).forEach((x,i)=>{const t=el('<textarea></textarea>');t.dataset.k=s.id+i;t.placeholder='Ide írd a válaszod…';t.setAttribute('aria-label','Válasz');
+  li.length?x.append(t):s.insertBefore(t,$('.up',s))})});
+
+// ötujjas tenyér
+add('kepeim','<h3>Az 5 legfontosabb tulajdonságom</h3>'+['Hüvelykujj','Mutatóujj','Középső ujj','Gyűrűsujj','Kisujj'].map((f,i)=>'<input type="text" data-k="ujj'+i+'" placeholder="'+f.replace('🖕','✋')+'" aria-label="'+f+'">').join(''));
+const ph=add('kepeim','<h3>Fotóalbumom</h3><p class="noprint">Tölts fel fényképet, vagy fotózd le a rajzaidat (önarckép, tenyér, ujjlenyomat), és írj hozzájuk képaláírást!</p><input type="file" accept="image/*" multiple><div class="photos"></div>');
+D.kep=D.kep||[];
+const dlg=el('<dialog><h3>Fényképek a PDF-be</h3><p>Mentés előtt itt még feltölthetsz képeket, és beírhatod a képaláírásokat.</p><input type="file" accept="image/*" multiple><div class="photos"></div><p><button type="button" class="ok">Tovább a PDF mentéséhez</button><button type="button" class="no">Mégse</button></p></dialog>');
+document.body.append(dlg);
+const warn=()=>{try{localStorage.setItem('enkonyv',JSON.stringify(D))}catch(e){alert('A böngésző tárhelye megtelt vagy nem elérhető: a képek most látszanak, de nem maradnak meg. Mentsd el a PDF-et, mielőtt bezárod az oldalt!')}};
+const showP=()=>[ph,dlg].forEach(box=>{const g=$('.photos',box);g.textContent='';D.kep.forEach((k,i)=>{const fg=el('<figure><img alt=""><input type="text" placeholder="Képaláírás" aria-label="Képaláírás"><button type="button">Törlés</button></figure>');$('img',fg).src=k.src;const c=$('input',fg);c.value=k.cap;c.oninput=()=>{k.cap=c.value;save()};c.onchange=showP;$('button',fg).onclick=()=>{D.kep.splice(i,1);save();showP()};g.append(fg)})});
+const shrink=file=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{const r=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*r;c.height=i.height*r;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};i.onerror=no;i.src=u});
+[ph,dlg].forEach(box=>$('input[type=file]',box).onchange=async e=>{const inp=e.target;for(const file of [...inp.files]){try{D.kep.push({src:await shrink(file),cap:''})}catch(x){alert('Ezt a képet nem sikerült beolvasni: '+file.name+'. Próbáld JPG vagy PNG formátumban!')}}inp.value='';showP();warn()});
+showP();
+
+// értékválasztó
+const V=['család','barátság','őszinteség','szabadság','tudás','egészség','hit','kreativitás','bátorság','segítőkészség','humor','természet','siker','biztonság','tisztelet','szeretet'];
+const vb=add('fontos','<h3>Válaszd ki az 5 legfontosabb értékedet!</h3><div class="chips">'+V.map(v=>'<button type="button">'+v+'</button>').join('')+'</div><p></p>');
+D.v=D.v||[];
+const showV=()=>{$$('.chips button',vb).forEach(b=>b.setAttribute('aria-pressed',D.v.includes(b.textContent)));$('p',vb).textContent='Kiválasztva: '+D.v.length+'/5 '+D.v.join(', ')};
+$$('.chips button',vb).forEach(b=>b.onclick=()=>{const v=b.textContent;if(D.v.includes(v))D.v=D.v.filter(x=>x!==v);else if(D.v.length<5)D.v.push(v);save();showV()});showV();
+
+// névjegykártya
+const nk=add('nevjegyem','<h3>Készítsd el a névjegyed!</h3><input type="text" data-k="nev" placeholder="Neved"><input type="text" data-k="becenev" placeholder="Beceneved"><input type="text" data-k="fogl" placeholder="Jellemző elfoglaltságod"><input type="text" data-k="indian" placeholder="Indiánneved"><button type="button">Sorsolj indiánnevet</button><div class="card"><b></b><span></span></div>');
+const card=()=>{$('.card b',nk).textContent=D.nev||'A neved';$('.card span',nk).textContent=[D.becenev&&'„'+D.becenev+'”',D.fogl,D.indian&&'◆ '+D.indian].filter(Boolean).join(' • ')};
+const pick=a=>a[Math.random()*a.length|0];
+$('button',nk).onclick=()=>{D.indian=pick(['Fürge','Eszes','Bátor','Csendes','Vidám','Álmodozó','Kitartó','Kíváncsi'])+' '+pick(['Szarvas','Bagoly','Sólyom','Medve','Róka','Delfin','Farkas','Hiúz']);$('[data-k=indian]',nk).value=D.indian;save();card()};
+
+// gondolkodtató kérdés
+const Q=['Mit mondanál a 10 évvel ezelőtti önmagadnak?','Ha egy napig bárki lehetnél, ki lennél, és miért?','Mikor voltál utoljára igazán büszke magadra?','Melyik három szóval jellemezne a legjobb barátod?','Mit tennél meg, ha biztosan nem vallhatnál kudarcot?','Mi az, amit a telefonod nélkül is szívesen csinálsz?','Melyik döntésed formált a legtöbbet?'];
+const qb=add('onismeret','<h3>Kérdés a kalapból</h3><p>Húzz egy kérdést, és beszéld meg a padtársaddal!</p><button type="button">Húzok!</button>');
+$('button',qb).onclick=()=>$('p',qb).textContent=pick(Q);
+
+// Johari-ablak
+add('enesmasok','<h3>Johari-ablak</h3><p>Az önismeret négy területe. Kérj meg egy társadat, hogy segítsen kitölteni!</p>'+[['Nyílt terület','én is tudom, mások is'],['Vakfolt','mások látják, én nem'],['Rejtett terület','én tudom, mások nem'],['Ismeretlen','még senki sem tudja – mit fedeznél fel?']].map((a,i)=>'<b>'+a[0]+'</b> <small>('+a[1]+')</small><textarea data-k="joh'+i+'" aria-label="'+a[0]+'"></textarea>').join(''));
+
+// időkapszula
+const ik=add('megmit','<h3>Levél a jövőbeli önmagamnak</h3><textarea data-k="level" aria-label="Levél" placeholder="Kedves jövőbeli Énem!…"></textarea><label>Mikor nyisd ki?<input type="date" data-k="datum"></label><p></p>');
+const count=()=>{const d=D.datum?Math.ceil((new Date(D.datum+'T00:00')-new Date())/864e5):null;$('p',ik).textContent=d===null?'':d>0?'Még '+d+' nap a kapszula felnyitásáig.':'Itt az idő, olvasd el a leveled!'};
+
+
+// új fejezetek
+const icon=p=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const chapter=(id,title,color,path,html)=>{const sec=el('<section id="'+id+'" style="--c:'+color+'"><h2><span>'+icon(path)+'</span>'+title+'</h2>'+html+'<p class="up"><a href="#top">↑ Vissza a tartalomhoz</a></p></section>');$('footer').before(sec);$('nav').append(el('<a href="#'+id+'" style="--c:'+color+'"><span>'+icon(path)+'</span>'+title+'</a>'))};
+const area=(k,l)=>'<p><b>'+l+'</b><textarea data-k="'+k+'" aria-label="'+l+'"></textarea></p>';
+
+chapter('eletvonal','Életvonalam','#a61e4d','<path d="M3 17l5-7 4 4 4-9 5 6"/>','<p>Jelöld be életed fontos állomásait! Mi történt, és mit tanultál belőle?</p><div class="line">'+['Kisgyerekkor','Iskolakezdés','Felső tagozat','Középiskola – ma','Ahová tartok'].map((t,i)=>'<div>'+area('vonal'+i,t)+'</div>').join('')+'</div>');
+
+const K=['Tanulás','Barátok','Család','Egészség','Mozgás','Hobbi','Pihenés','Önbizalom'];
+chapter('kerek','Életkerekem','#087f5b','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7"/>','<p>Mennyire vagy elégedett? (1–10) Figyeld, hogyan változik a kerék!</p>'+K.map((n,i)=>'<div class="row"><label for="k'+i+'">'+n+'</label><input id="k'+i+'" type="range" min="1" max="10" data-k="ker'+i+'"><output></output></div>').join('')+'<svg id="wheel" viewBox="-160 -140 320 280" role="img" aria-label="Életkerék diagram"></svg>'+area('kerterv','Melyik területen szeretnél fejlődni? Mi az első lépés?'));
+K.forEach((n,i)=>D['ker'+i]=D['ker'+i]||5);
+const pt=(i,r)=>[Math.sin(i*Math.PI/4)*r,-Math.cos(i*Math.PI/4)*r];
+const wheel=()=>{$('#wheel').innerHTML=[2,4,6,8,10].map(r=>'<circle r="'+r*10+'" fill="none" stroke="#ddd"/>').join('')+'<polygon points="'+K.map((n,i)=>pt(i,D['ker'+i]*10).join()).join(' ')+'" fill="#087f5b55" stroke="#087f5b" stroke-width="2"/>'+K.map((n,i)=>{const [x,y]=pt(i,118);return '<text x="'+x+'" y="'+y+'" text-anchor="middle">'+n+'</text>'}).join('');$$('#kerek .row').forEach((r,i)=>$('output',r).textContent=D['ker'+i])};
+
+chapter('online','Online és valódi énem','#1864ab','<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',area('on1','Milyennek látszom a közösségi oldalakon?')+area('on2','Milyen vagyok valójában? Mi az, amit sosem posztolnék?')+area('on3','Hogyan hat rám, amit másoktól látok?'));
+
+chapter('dilemma','Te mit tennél?','#6741d9','<path d="M12 22v-9M12 13L5 6M12 13l7-7M5 11V6h5M14 6h5v5"/>',['Egy osztálytársadról bántó kép terjed a csoportcsevegésben. Mit teszel, és miért?','A barátod azt kéri, hazudj miatta a szüleinek. Hogyan döntesz?','A családod más pályát szán neked, mint amit te szeretnél. Hogyan beszélnél velük?'].map((q,i)=>area('dil'+i,q)).join(''));
+
+chapter('jovo','Jövőképem','#c2410c','<circle cx="12" cy="12" r="9"/><path d="M15.500 8.500l-2 5-5 2 2-5z"/>','<p>Gondolj a pályaválasztásra is!</p>'+area('j1','Egy év múlva…')+area('j2','Öt év múlva…')+area('j3','Tíz év múlva…')+area('j4','Három szakma, ami érdekel, és ami vonz bennük')+area('j5','Egy célom erre a félévre: mit, mikorra, miből látom, hogy sikerült?'));
+
+// mentés, haladás
+const bar=el('<div id="bar"><span></span><progress></progress></div>');$('main').insertBefore(bar,$('nav'));
+const fields=$$('[data-k]').filter(x=>x.tagName==='TEXTAREA');
+const prog=()=>{const n=fields.filter(f=>f.value.trim()).length;$('progress',bar).max=fields.length;$('progress',bar).value=n;$('span',bar).textContent='Haladásom: '+n+' / '+fields.length+' válasz'+(n===fields.length?'':'')};
+$$('[data-k]').forEach(f=>{f.value=D[f.dataset.k]||'';f.oninput=()=>{D[f.dataset.k]=f.value;save();prog();card();count();wheel()}});
+prog();card();count();wheel();
+const pr=el('<p style="text-align:center"><button type="button">Énkönyvem nyomtatása / mentése PDF-be</button></p>');$('button',pr).onclick=()=>dlg.showModal();
+$('.no',dlg).onclick=()=>dlg.close();
+$('.ok',dlg).onclick=async()=>{dlg.close();showP();await Promise.all($$('.photos img',ph).map(i=>i.decode().catch(()=>{})));print()};$('footer').before(pr);
+addEventListener('beforeprint',()=>$$('textarea').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+4+'px'}));
+</script>
+</body></html>
